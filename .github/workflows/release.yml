@@ -42,3 +42,22 @@ jobs:
           gh release create "$tag" PresentNow.html PresentNow.zip --target "$REV" --latest \
             --title "PresentNow · Build $GITHUB_RUN_NUMBER" \
             --notes "Open PresentNow.html in Chrome or extract PresentNow.zip for phone control and macOS launchers. Built from $REV."
+      - name: Stage only the verified public app
+        run: |
+          mkdir site
+          cp PresentNow.html site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  demo:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -2,7 +2,7 @@
 
 Run a presentation from your laptop or phone. Your audience sees the slide while you see what’s live, what’s next, and the controls for music and effects.
 
-[**Download the desktop app**](https://github.com/rhomurl/PresentNow/releases/latest/download/PresentNow.html) · [**Download with phone remote**](https://github.com/rhomurl/PresentNow/releases/latest/download/PresentNow.zip) · [All releases](https://github.com/rhomurl/PresentNow/releases)
+[**Try the live demo**](https://rhomurl.github.io/PresentNow/) · [**Download the desktop app**](https://github.com/rhomurl/PresentNow/releases/latest/download/PresentNow.html) · [**Download with phone remote**](https://github.com/rhomurl/PresentNow/releases/latest/download/PresentNow.zip) · [All releases](https://github.com/rhomurl/PresentNow/releases)
 
 ![Presenter view with the live Design Meetup slide, a five-minute countdown up next, eight slide thumbnails and audio controls](docs/screenshots/presenter.png)
 
@@ -10,7 +10,7 @@ The desktop app runs offline in Chrome. No account or installation is required. 
 
 ## Quick start
 
-1. **Open the app.** Download `PresentNow.html` and open it in desktop Chrome. If you downloaded the ZIP, extract the entire folder first.
+1. **Open the app.** [Launch the demo](https://rhomurl.github.io/PresentNow/) in desktop Chrome to try seven sample slides without installing anything. Changes save in this browser. To start over, open the presentation title menu and choose **Restore starter slides**. For offline use, download `PresentNow.html` and open it in desktop Chrome. If you downloaded the ZIP, extract the entire folder first.
 2. **Make a slide.** Click **Editor**, then **Add slide → Text**. Type a title and click **Add**. Choose **Background** for a color, gradient or picture. Already have slides? Choose **Media → Import PDF or PPTX**.
 3. **Rehearse.** Press **G** for the grid. Select your first slide and press **F** to preview on one screen. Use **←** and **→** to navigate, then **Esc** to return. Open the presentation title menu and run **Check show** before connecting a projector.
 4. **Go live.** Set the projector to extend your desktop. Click **Present**, allow the pop-up, and move the audience window to the projector. Double-click inside it for full screen. Keep the controls on your laptop.
