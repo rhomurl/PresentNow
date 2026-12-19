@@ -16,11 +16,16 @@ function tree(ref){
   return files
 }
 const approved=tree(initial)
+// Only these reviewed screenshots of the synthetic sample deck may be published.
+approved.set('docs/screenshots/editor.png','602c984cc6e759539159a98afef8cd5f8011d536')
+approved.set('docs/screenshots/effects.png','d5897144084ac24d7afcb4c15b9bcd6973a1c073')
+approved.set('docs/screenshots/presenter.png','0a9ec14eed5736a482b758985c48b8b6268d417b')
+approved.set('docs/screenshots/remote.png','6d59fa282a83ac6524b208bd6ddf63fa2804dd76')
 const textFiles=/^(?:README\.md|LICENSE|\.gitignore|Open PresentNow\.command|Phone Remote\.command|\.github\/workflows\/release\.yml|(?:scripts|src|remote)\/[\w-]+\.(?:m?js|cjs|html|css))$/
 const unsafe=/\x00|[A-Za-z0-9+/]{256}|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY|\/(?:Users|home)\/[^/\s]+\//i
 export function audit(ref,extra=()=>{}){
   for(const [path,id] of tree(ref)){
-    if(path.startsWith('assets/')&&approved.get(path)===id)continue
+    if(approved.get(path)===id&&(path.startsWith('assets/')||path.startsWith('docs/screenshots/')))continue
     if(!textFiles.test(path))throw Error('Not on the source allowlist: '+path)
     const text=git('cat-file','blob',id)
     if(text.length>256000||unsafe.test(text)||text.includes('\ufffd'))throw Error('Review blocked content in '+path)
