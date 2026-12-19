@@ -1,0 +1,44 @@
+name: Build public release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the exact public commit
+        env:
+          REPO: ${{ github.repository }}
+          REV: ${{ github.sha }}
+        run: |
+          git init -q
+          git fetch --quiet --no-tags "https://github.com/$REPO.git" "$REV"
+          git checkout --quiet --detach "$REV"
+      - name: Build and check offline
+        run: |
+          node scripts/build.mjs
+          node scripts/check.mjs
+          node scripts/check-public.mjs
+          git diff --exit-code HEAD
+          zip -q PresentNow.zip PresentNow.html 'Open PresentNow.command' 'Phone Remote.command' remote/phone.html remote/server.mjs LICENSE README.md
+          unzip -tq PresentNow.zip
+      - name: Publish tested downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REV: ${{ github.sha }}
+        run: |
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$REV" || exit 0
+          tag="build-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
+          gh release create "$tag" PresentNow.html PresentNow.zip --target "$REV" --latest \
+            --title "PresentNow · Build $GITHUB_RUN_NUMBER" \
+            --notes "Open PresentNow.html in Chrome or extract PresentNow.zip for phone control and macOS launchers. Built from $REV."
