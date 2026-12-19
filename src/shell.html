@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src blob: data:; media-src blob:; connect-src http://127.0.0.1:43170; base-uri 'none'; form-action 'none'">
+<title>PresentNow</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 34" aria-hidden="true"><path d="M3 11v14q0 6 6 6h17" stroke="currentColor" fill="none" stroke-width="3.3" stroke-linecap="round"/><rect x="7" y="3" width="28" height="23" rx="5" fill="currentColor"/><path d="M18 9.5q0-1.5 1.4-.7l8 4.8q1.4.9 0 1.8l-8 4.8q-1.4.8-1.4-.7Z" fill="#191a1d"/></svg>PresentNow</div>
+  <span class="divider"></span>
+  <button id="file" title="Presentation menu"><span id="title"></span><i data-i="chevron-down"></i></button>
+  <span id="saved" role="status"></span>
+  <div class="spacer"></div>
+  <div id="views" role="group" aria-label="Slide view">
+    <button id="editorView" title="Editor (G)" aria-pressed="true"><i data-i="panel-left"></i><span>Editor</span></button>
+    <button id="gridView" title="Slide grid (G)" aria-pressed="false"><i data-i="layout-grid"></i><span>Grid</span></button>
+  </div>
+  <div class="spacer"></div>
+  <button id="undo" title="Undo (⌘ Z)" data-i="undo-2"></button>
+  <button id="redo" title="Redo (⌘ ⇧ Z)" data-i="redo-2"></button>
+  <span class="divider optional"></span>
+  <button id="help" title="Shortcuts and help" data-i="keyboard"></button>
+  <button id="phone" title="Phone remote" data-i="smartphone"></button>
+  <button id="options" title="Show playback controls" data-i="sliders-horizontal"></button>
+  <button class="primary" id="present"><i data-i="monitor-play"></i>Present</button>
+</header>
+<main>
+  <aside id="left">
+    <div class="bar" id="slideBar"><h2>Slides</h2><small id="count"></small><div class="spacer"></div>
+      <div id="gridTools"></div><div class="spacer gridOnly"></div>
+      <select id="columns" class="gridOnly" aria-label="Grid columns" title="Grid columns">
+        <option value="auto" selected>Auto fit</option>
+        <option value="3">3 across</option><option value="4">4 across</option>
+        <option value="5">5 across</option><option value="6">6 across</option>
+      </select>
+      <button id="multi" class="gridOnly" title="Select multiple slides">Select</button>
+      <button id="slideMenu" title="Slide options" data-i="ellipsis"></button>
+      <div id="batch" hidden>
+        <strong id="batchCount"></strong>
+        <button id="pickAll">Select all</button>
+        <button id="batchCopy">Duplicate</button>
+        <button id="batchMove">Move</button>
+        <button id="batchBg">Background</button>
+        <button id="batchExport">Export</button>
+        <button class="danger" id="batchDelete">Delete</button>
+        <button id="batchDone">Done</button>
+      </div></div>
+    <div id="slides" aria-label="Slides"></div>
+    <div class="add"><button id="add" class="outline"><i data-i="plus"></i>Add slide</button></div>
+  </aside>
+  <section id="studio">
+    <nav id="tools" class="bar">
+      <button id="text"><i data-i="type"></i>Text</button>
+      <button id="media"><i data-i="film"></i>Media</button>
+      <button id="verse"><i data-i="book-open"></i>Bible verse</button>
+      <button id="timer"><i data-i="timer"></i>Timer</button>
+      <span class="divider"></span>
+      <button id="background"><i data-i="wallpaper"></i>Background</button>
+      <button id="styles"><i data-i="palette"></i>Styles</button>
+    </nav>
+    <div id="work">
+      <div class="frame">
+        <div id="canvasHead" class="row"><h2 class="gridOnly">Current</h2><span id="position"></span><span id="live"></span><div class="spacer"></div>
+        <button id="duplicate" title="Duplicate slide (⌘ D)" data-i="copy"></button>
+        <button id="delete" title="Delete slide" data-i="trash-2"></button>
+        <span class="divider"></span>
+        <button id="expand" title="Full screen preview (F)" data-i="maximize"></button></div>
+        <div id="stage" class="scene"></div>
+        <div id="controls" class="row">
+          <button id="prev" title="Previous slide (←)" data-i="chevron-left"></button>
+          <button id="play" title="Play slideshow" data-i="play"></button>
+          <button id="next" title="Next slide (→)" data-i="chevron-right"></button>
+          <div id="progress"></div>
+        </div>
+        <div id="track" class="row"></div>
+      </div>
+    </div>
+    <div id="notes"><div class="row"><i data-i="sticky-note"></i><h2>Speaker notes</h2><div class="spacer"></div><button title="Collapse notes" id="collapse" data-i="chevron-down"></button></div>
+    <textarea id="note" placeholder="Add notes for this slide…" aria-label="Speaker notes"></textarea></div>
+  </section>
+  <aside id="right">
+    <section id="queue">
+      <div class="bar"><h2>Up next</h2><div class="spacer"></div><span id="nextNum"></span></div>
+      <button class="scene" id="cue" title="Go to next slide"></button>
+    </section>
+    <div id="sideTabs">
+      <button id="soundTab" aria-controls="soundPanel" aria-pressed="true"><i data-i="audio-lines"></i>Audio</button>
+      <button id="showTab" aria-controls="showPanel" aria-pressed="false"><i data-i="sliders-horizontal"></i>Playback</button>
+      <button id="closeOptions" title="Close controls" data-i="x"></button>
+    </div>
+    <div id="soundPanel">
+      <section class="panel">
+        <div class="row soundHead"><h2>Music</h2><small id="songCount"></small><div class="spacer"></div>
+          <button id="library" title="Manage playlist">Manage</button>
+          <button id="addMusic" title="Add music files" data-i="plus"></button>
+        </div>
+        <div id="playlist" aria-label="Music playlist"></div>
+        <div id="now" class="row"><i data-i="music"></i><span id="trackTitle"></span></div>
+        <div class="row seekRow"><input type="range" min="0" max="1000" value="0" id="musicSeek" aria-label="Music position"><span id="musicTime"></span></div>
+        <div class="row transport">
+          <button id="musicBack" title="Previous track (,)" data-i="skip-back"></button>
+          <button id="musicPlay" title="Play music (M)" data-i="play"></button>
+          <button id="musicNext" title="Next track (.)" data-i="skip-forward"></button>
+          <button id="musicLoop" title="Repeat playlist" data-i="repeat"></button>
+        </div>
+        <div class="row mix"><i data-i="volume-2"></i><input type="range" id="musicLevel" aria-label="Music volume"><span id="musicPercent"></span></div>
+      </section>
+      <section class="panel">
+        <div class="row soundHead"><h2>Sound effects</h2><div class="spacer"></div>
+          <button id="stopPads" title="Stop effects (0)" data-i="square"></button>
+          <button id="editPads" title="Customize sound effects" data-i="settings-2"></button>
+        </div>
+        <div id="pads"></div>
+        <div class="row mix"><i data-i="volume-2"></i><input type="range" id="fxLevel" aria-label="Sound effects volume"><span id="fxPercent"></span></div>
+      </section>
+    </div>
+    <div id="showPanel" hidden>
+    <section class="panel">
+      <h2>Transition</h2>
+      <div class="row"><i data-i="blend"></i><label for="transition">Effect</label><select id="transition"><option>Fade</option><option>Slide</option><option>Zoom</option><option>None</option></select></div>
+      <div class="row" id="speedRow"><i data-i="clock-3"></i><label for="speed">Duration</label><select id="speed"></select></div>
+    </section>
+    <section class="panel">
+      <h2>Playback</h2>
+      <div class="row"><i data-i="timer"></i><label for="seconds">Slide time</label><input type="number" id="seconds" min="1" max="3600" title="Seconds per slide during autoplay"><span class="unit">s</span></div>
+      <div class="row"><i data-i="repeat"></i><label for="loop">Loop slides</label><input type="checkbox" role="switch" id="loop"></div>
+    </section>
+    </div>
+    <div class="spacer"></div>
+    <section class="panel" id="master">
+      <h2>Master volume</h2>
+      <div class="row"><button id="mute" title="Mute" data-i="volume-2"></button><input id="volume" type="range" min="0" max="100" aria-label="Volume"><span id="percent"></span></div>
+    </section>
+    <div class="bottom"><button id="black" class="outline" title="Toggle black screen (B)"><i data-i="monitor-off"></i>Black screen <kbd>B</kbd></button></div>
+  </aside>
+</main>
+<audio id="musicPlayer" preload="metadata"></audio>
+<div id="fxPlayers" hidden></div>
+<dialog id="modal"></dialog>
+<div id="menu" popover></div>
+<div id="toast" role="status"></div>
+<div id="full" hidden></div>
+<script>/* APP */</script>
+</body>
+</html>
