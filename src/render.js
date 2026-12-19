@@ -153,7 +153,7 @@ function initViews(){
 function slideLabel(s){
   const words=s.items.filter(t=>t.kind==='text').map(t=>t.text.trim())
   const reference=words.find(w=>/·\s*(WEB|ESV|NIV)$/.test(w))
-  return reference||words[0]||s.video?.name||s.audio?.name||s.items.find(t=>t.kind==='image')?.name||
+  return s.name||reference||words[0]||s.video?.name||s.audio?.name||s.items.find(t=>t.kind==='image')?.name||
     (s.items.some(t=>t.kind==='timer')?'Countdown':'Untitled')
 }
 let dragFrom
@@ -179,7 +179,7 @@ function drawList(){
       e.preventDefault()
       if(picking)return
       if(i!==index&&(showing()||autoStart)){
-        menu(el,[['monitor-play','Show slide '+(i+1),()=>go(i)],['arrow-up','Move up',()=>moveSlide(i,i-1),i===0],['arrow-down','Move down',()=>moveSlide(i,i+1),i===deck.slides.length-1]],e)
+        menu(el,[['monitor-play','Show slide '+(i+1),()=>go(i)],['pencil-line','Rename slide '+(i+1),()=>renameSlide(s)],['arrow-up','Move up',()=>moveSlide(i,i-1),i===0],['arrow-down','Move down',()=>moveSlide(i,i+1),i===deck.slides.length-1]],e)
       }else{
         if(i!==index)go(i)
         slideMenu(e)

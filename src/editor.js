@@ -74,12 +74,27 @@ function slideMenu(event){
     ['plus','Add slide',()=>insert(slide())],
     ['list-checks','Select multiple slides',()=>startSelection()],
     ['upload','Import PDF or PPTX',importDocument],
+    ['pencil-line','Rename slide',()=>renameSlide(current())],
     ['copy','Duplicate',duplicate],
     ['arrow-up','Move up',()=>moveSlide(index,index-1),index===0],
     ['arrow-down','Move down',()=>moveSlide(index,index+1),index===deck.slides.length-1],
     ['layers','Edit layers',layers,!current().items.length],
     ['trash-2','Delete slide',removeSlide]
   ],event)
+}
+// Keeps playing and leaves the screens alone, so the live slide can be renamed mid-show.
+function renameSlide(s){
+  dialog('Rename slide','<label class="field">Name<input id="nameInput" maxlength="120"></label>','Rename',()=>{
+    const name=$('nameInput').value.trim()
+    if(name===(s.name||''))return
+    remember()
+    s.name=name
+    drawOrder()
+    save()
+  },null,true)
+  $('nameInput').placeholder=slideLabel({...s,name:''})
+  $('nameInput').value=s.name||''
+  $('nameInput').select()
 }
 function layers(){
   dialog('Edit layers',current().items.map((item,i)=>'<p><button class="outline" id="layer'+i+'">'+esc((item.name||item.text||'Countdown').slice(0,34))+'</button></p>').join(''))

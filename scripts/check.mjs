@@ -40,6 +40,8 @@ const test=new Function('bundle','assert','document',js.slice(js.indexOf("'use s
     assert.equal(restored.slides[1].items[1].duration,300)
     assert.equal(looks.length,6)
     assert.equal(slideLabel(deck.slides[3]),'Today’s agenda')
+    const named={...deck,slides:[{...deck.slides[3],name:'Reading'}]}
+    assert.equal(slideLabel(decodeDeck(named,new Set(themes)).slides[0]),'Reading')
     const original=structuredClone(deck.slides[1])
     for(const look of looks){
       const changed=styledSlide(deck.slides[1],look)

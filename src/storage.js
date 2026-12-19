@@ -114,7 +114,7 @@ function decodeDeck(raw,keys){
       bold:!!t.bold,italic:!!t.italic,align:['left','right','center'].includes(t.align)?t.align:'center'})
   }
   if(!raw.slides.length)throw Error('Empty presentation')
-  return {name:String(raw.name),slides:raw.slides.map(s=>({...slide(background(s.bg),s.items.map(box)),notes:String(s.notes),
+  return {name:String(raw.name),slides:raw.slides.map(s=>({...slide(background(s.bg),s.items.map(box)),notes:String(s.notes),name:String(s.name||''),
     audio:media(s.audio),video:media(s.video),cover:!!s.cover,repeat:!!s.repeat})),
     loop:!!raw.loop,speed:clamp(raw.speed,100,2000),volume:clamp(raw.volume,0,100),seconds:clamp(raw.seconds,1,3600),
     transition:['Fade','Zoom','Slide','None'].includes(raw.transition)?raw.transition:'Fade'}
